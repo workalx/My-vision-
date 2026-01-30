@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vision | Vision Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(255,255,255,0.5), 0 0 30px rgba(255,255,255,0.3); }
+            to { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.5); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .past-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        }
+
+        .present-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .future-section {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 1;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            margin-bottom: 50px;
+            text-align: center;
+            animation: slideIn 1s ease;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: white;
+            animation: expandWidth 1.5s ease;
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover::before {
+            transform: scale(1);
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 50px 0;
+        }
+
+        .gallery-item {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.1) rotate(2deg);
+            z-index: 10;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+            filter: brightness(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .floating-circles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            25% {
+                transform: translateY(-100px) translateX(50px) scale(1.2);
+            }
+            50% {
+                transform: translateY(-200px) translateX(-50px) scale(0.8);
+            }
+            75% {
+                transform: translateY(-100px) translateX(-100px) scale(1.1);
+            }
+        }
+
+        .quote-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 50px 0;
+            border-left: 5px solid white;
+            font-size: 1.5rem;
+            font-style: italic;
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 6rem;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .skill-tag:hover {
+            background: white;
+            color: #764ba2;
+            transform: scale(1.1) rotate(-3deg);
+        }
+
+        .vision-goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .goal-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            animation: fadeInScale 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        .goal-item:nth-child(1) { animation-delay: 0.1s; }
+        .goal-item:nth-child(2) { animation-delay: 0.2s; }
+        .goal-item:nth-child(3) { animation-delay: 0.3s; }
+        .goal-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .goal-item:hover {
+            transform: translateY(-10px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .goal-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(20px); }
+        }
+
+        .scroll-indicator::after {
+            content: '↓';
+            font-size: 3rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .section { padding: 50px 20px; }
+        }
+
+        .parallax-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="floating-circles">
+            <div class="circle" style="width: 100px; height: 100px; top: 10%; left: 10%; animation-delay: 0s;"></div>
+            <div class="circle" style="width: 150px; height: 150px; top: 50%; left: 80%; animation-delay: 5s;"></div>
+            <div class="circle" style="width: 80px; height: 80px; top: 70%; left: 20%; animation-delay: 3s;"></div>
+            <div class="circle" style="width: 120px; height: 120px; top: 30%; left: 60%; animation-delay: 7s;"></div>
+        </div>
+        <div class="hero-content">
+            <h1>MY VISION</h1>
+            <p>Journey from the past to the future</p>
+        </div>
+        <div class="scroll-indicator"></div>
+    </div>
+
+    <section class="section past-section">
+        <div class="parallax-bg" id="pastBg"></div>
+        <div class="floating-circles">
+            <div class="circle" style="width: 90px; height: 90px; top: 20%; left: 15%; animation-delay: 1s;"></div>
+            <div class="circle" style="width: 130px; height: 130px; top: 60%; left: 75%; animation-delay: 4s;"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">🔹 WHO I WAS</h2>
+            
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519834785169-98be25ec3f84?w=800" alt="Journey">
+                    <div class="gallery-overlay">
+                        <h4>Relocation and new horizons</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=800" alt="Family">
+                    <div class="gallery-overlay">
+                        <h4>Family values</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800" alt="Self-discovery">
+                    <div class="gallery-overlay">
+                        <h4>Formation of personality</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=800" alt="Church">
+                    <div class="gallery-overlay">
+                        <h4>Spiritual development</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>🌱 Formation</h3>
+                    <p>I was a person who didn't particularly worry about anything. I was driven primarily by my desires, rather than a clear understanding of purpose or life direction.</p>
+                </div>
+                <div class="card">
+                    <h3>👥 Experience</h3>
+                    <p>Relocation, family, and church shaped me. Through them I gained experience interacting with different people, different characters and perspectives.</p>
+                </div>
+                <div class="card">
+                    <h3>🏗️ Foundation</h3>
+                    <p>I didn't fully understand what I was living for, and I wasn't aware of my inner strengths. But this stage became the foundation for change.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                That period became the foundation for future changes and discoveries
+            </div>
+        </div>
+    </section>
+
+    <section class="section present-section">
+        <div class="parallax-bg" id="presentBg"></div>
+        <div class="floating-circles">
+            <div class="circle" style="width: 110px; height: 110px; top: 25%; left: 70%; animation-delay: 2s;"></div>
+            <div class="circle" style="width: 85px; height: 85px; top: 65%; left: 25%; animation-delay: 6s;"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">🔹 WHO I AM NOW</h2>
+
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1499209974431-9dddcece7f88?w=800" alt="Strength of spirit">
+                    <div class="gallery-overlay">
+                        <h4>Strength of spirit</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800" alt="Intelligence">
+                    <div class="gallery-overlay">
+                        <h4>Intellectual development</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800" alt="Hope">
+                    <div class="gallery-overlay">
+                        <h4>Hope for the future</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1499244571948-7ccddb3583f1?w=800" alt="Faith">
+                    <div class="gallery-overlay">
+                        <h4>Faith as direction</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-tag">💪 Strength of spirit</div>
+                <div class="skill-tag">🧠 Intelligence</div>
+                <div class="skill-tag">✨ Hope</div>
+                <div class="skill-tag">🙏 Faith</div>
+                <div class="skill-tag">🎯 Critical thinking</div>
+                <div class="skill-tag">📊 Analysis</div>
+                <div class="skill-tag">🔄 Self-development</div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>⚡ Identity</h3>
+                    <p>My identity is formed by strength of spirit, intelligence, and hope. Faith has become the center of life, giving direction and inner stability.</p>
+                </div>
+                <div class="card">
+                    <h3>🎓 Self-respect</h3>
+                    <p>I respect myself for the skills I've already acquired and my willingness to develop. I honestly acknowledge my weaknesses and work on them.</p>
+                </div>
+                <div class="card">
+                    <h3>📈 Growth</h3>
+                    <p>I am in the process of growing. I'm learning to think broader, more responsibly and strategically.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                A person who has big plans and does everything possible to achieve them
+            </div>
+        </div>
+    </section>
+
+    <section class="section future-section">
+        <div class="parallax-bg" id="futureBg"></div>
+        <div class="floating-circles">
+            <div class="circle" style="width: 95px; height: 95px; top: 15%; left: 85%; animation-delay: 3s;"></div>
+            <div class="circle" style="width: 140px; height: 140px; top: 55%; left: 10%; animation-delay: 8s;"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">🔹 WHO I WILL BE</h2>
+
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=800" alt="Programmer">
+                    <div class="gallery-overlay">
+                        <h4>Successful programmer</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800" alt="Family">
+                    <div class="gallery-overlay">
+                        <h4>Husband and father</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800" alt="Leader">
+                    <div class="gallery-overlay">
+                        <h4>Leader and mentor</h4>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800" alt="Influence">
+                    <div class="gallery-overlay">
+                        <h4>Inspiration for others</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vision-goals">
+                <div class="goal-item">
+                    <div class="goal-icon">💻</div>
+                    <h3>Programmer</h3>
+                    <p>Professional development in IT</p>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Family</h3>
+                    <p>Good husband and father</p>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-icon">🌟</div>
+                    <h3>Inspiration</h3>
+                    <p>Influence on others' development</p>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-icon">🧭</div>
+                    <h3>Mentor</h3>
+                    <p>Help in finding direction</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="card">
+                    <h3>🚀 Career</h3>
+                    <p>I will become a successful programmer who combines professional development with family values.</p>
+                </div>
+                <div class="card">
+                    <h3>💡 Influence</h3>
+                    <p>I want to inspire people, "infect" them with the desire to develop and have their own passions.</p>
+                </div>
+                <div class="card">
+                    <h3>🎯 Goal</h3>
+                    <p>To be a person whom others turn to for advice, who is able to guide others on the right path.</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                A person who lives with purpose, leads by example, and helps others find direction in life
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax-bg');
+            
+            parallaxElements.forEach((el, index) => {
+                const speed = 0.5;
+                const yPos = -(scrolled * speed);
+                el.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Dynamic background images for parallax
+        const backgrounds = {
+            past: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920',
+            present: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920',
+            future: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920'
+        };
+
+        document.getElementById('pastBg').style.backgroundImage = `url(${backgrounds.past})`;
+        document.getElementById('presentBg').style.backgroundImage = `url(${backgrounds.present})`;
+        document.getElementById('futureBg').style.backgroundImage = `url(${backgrounds.future})`;
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Mouse trail effect
+        let mouseX = 0, mouseY = 0;
+        let trailX = 0, trailY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateTrail() {
+            trailX += (mouseX - trailX) * 0.1;
+            trailY += (mouseY - trailY) * 0.1;
+            requestAnimationFrame(animateTrail);
+        }
+        animateTrail();
+    </script>
+</body>
+</html>
